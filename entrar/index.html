@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Entrar a PayCheck</title><link rel="icon" href="../icono.png"><style>
+:root{color-scheme:light dark;--f:#f6faf8;--t:#10231e;--s:#4d635c;--m:#0b6b57;--l:#d5e5df}
+@media(prefers-color-scheme:dark){:root{--f:#0d1613;--t:#eef6f3;--s:#a5bab3;--m:#3cc7a5;--l:#24352f}}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:18px/1.6 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+main,footer{max-width:680px;margin:auto;padding:56px 24px}footer{border-top:1px solid var(--l);padding:24px;color:var(--s);font-size:16px}
+img{width:84px;height:84px;border-radius:20px;display:block}h1{font-size:clamp(34px,8vw,52px);line-height:1.1;letter-spacing:-.02em;margin:28px 0 16px;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;margin:40px 0 8px}p{margin:0 0 12px}.g{font-size:21px;color:var(--s)}a{color:var(--m)}ul{padding-left:22px}li{margin-bottom:8px}.b{display:block;width:100%;background:#0b6b57;color:#fff;border:0;border-radius:99px;padding:16px;font:600 18px/1.3 inherit;font-family:inherit;text-align:center;text-decoration:none;margin:16px 0}.c{background:none;color:var(--m);border:2px solid var(--l)}</style></head>
+<body><main><img src="../icono.png" alt="Logo de PayCheck" width="84" height="84">
+<h1>Te invitaron a PayCheck</h1>
+<div id="si" hidden><p class="g">Este enlace sirve para un solo teléfono: el primero que entre. No lo compartas.</p>
+<h2>1. Instala PayCheck</h2><p>Si todavía no la tienes, pídele la invitación de TestFlight a quien te mandó este enlace. Luego vuelve aquí.</p>
+<h2>2. Entra</h2><a class="b" id="abrir">Abrir PayCheck</a>
+<p>¿No abre? Copia el enlace y pégalo en PayCheck, donde dice “¿Te mandaron un enlace?”.</p><button class="b c" id="copiar">Copiar el enlace</button></div>
+<p class="g" id="no">Este enlace no está completo. Pide que te lo manden otra vez.</p>
+</main><footer><a href="../privacidad/">Política de privacidad</a></footer>
+<script>
+// El código va después de "#" y el navegador no lo manda a ningún servidor.
+const c = location.hash.slice(1)
+if (/^[0-9a-f]{64}$/.test(c)) {
+  si.hidden = false; no.hidden = true
+  abrir.href = 'paycheck://entrar?c=' + c
+  copiar.onclick = async () => { try { await navigator.clipboard.writeText(location.href); copiar.textContent = 'Copiado' } catch { prompt('Copia este enlace:', location.href) } }
+}
+</script></body></html>
