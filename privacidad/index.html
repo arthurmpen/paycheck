@@ -15,7 +15,8 @@ h2{font-size:22px;line-height:1.3;margin:40px 0 8px}p{margin:0 0 12px}.g{font-si
 <h2>Qué datos usa</h2>
 <ul><li><strong>Comprobantes:</strong> la foto o el PDF que subes y lo que se lee de ellos, como valor, fecha y referencia. El comprobante puede traer el nombre y la cuenta de quien paga.</li>
 <li><strong>Avisos del banco:</strong> el valor, el banco, la hora y, si aparecen, el nombre de quien paga y los últimos cuatro números de la cuenta que recibe. No guardamos el saldo. En un solo teléfono se guarda además el texto del aviso, sin el saldo.</li>
-<li><strong>Del negocio:</strong> su nombre, sus sucursales, las llaves y cuentas donde recibe, los nombres que el dueño escribe para su equipo y los cierres de caja.</li></ul>
+<li><strong>Del negocio:</strong> su nombre, sus sucursales, las llaves y cuentas donde recibe, los nombres que el dueño escribe para su equipo y los cierres de caja.</li>
+<li><strong>Para atrapar comprobantes repetidos entre negocios:</strong> una huella cifrada de un solo sentido (hash) hecha con la referencia o el código QR del comprobante y su valor. No se puede volver atrás para saber la referencia, y no dice a qué negocio ni a qué venta pertenece. Si otro negocio presenta el mismo comprobante, solo se le avisa que ya se presentó en otro negocio. Se borra a los 90 días.</li></ul>
 <p>Nunca pedimos claves del banco.</p>
 <h2>Quién puede ver los datos del equipo</h2>
 <ul><li><strong>Empleado:</strong> los comprobantes que manda.</li><li><strong>Administrador:</strong> los comprobantes y cierres de su sucursal.</li><li><strong>Dueño:</strong> todo lo de su negocio. Nunca lo de otro negocio.</li></ul>
